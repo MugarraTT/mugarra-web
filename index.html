@@ -643,6 +643,8 @@
   button.ropa-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;}
   .ropa-card.has-photos:hover{border-color:var(--blue-deep);}
   .ropa-card .tile img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ropa-card .tile-img-hover{opacity:0;transition:opacity .3s ease;}
+  .ropa-card.has-photos:hover .tile-img-hover, .ropa-card.has-photos:focus-visible .tile-img-hover{opacity:1;}
   .ropa-card-photo-hint{
     display:inline-block;margin-top:6px;font-size:.72rem;color:var(--blue-deep);font-family:var(--font-mono);
     text-transform:uppercase;letter-spacing:.04em;
@@ -1622,17 +1624,22 @@
     return out;
   }
   var ROPA = [
-    {cat:'otros', tile:3, required:true, name:{es:'Tritraje de la temporada',eu:'Denboraldiko tritrajea'}},
+    {cat:'otros', tile:3, required:true, name:{es:'Tritraje de la temporada',eu:'Denboraldiko tritrajea'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/tritraje-tirantes-delantera.jpg','assets/ropa/tritraje-tirantes-trasera.jpg','assets/ropa/tritraje-tirantes-lateral.jpg']}, hoverIdx:1},
     {cat:'natacion', tile:2, name:{es:'Bañador corto',eu:'Bainujantzi motza'}},
     {cat:'natacion', tile:0, name:{es:'Bañador largo',eu:'Bainujantzi luzea'}},
     {cat:'natacion', tile:1, name:{es:'Gorro de natación',eu:'Igeriketa txanoa'}},
-    {cat:'ciclismo', tile:3, name:{es:'Maillot corto',eu:'Maillot motza'}},
-    {cat:'ciclismo', tile:2, name:{es:'Maillot largo',eu:'Maillot luzea'}},
-    {cat:'ciclismo', tile:0, name:{es:'Culotte corto',eu:'Culotte motza'}},
+    {cat:'ciclismo', tile:3, name:{es:'Maillot corto',eu:'Maillot motza'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/maillot-corto-delantera.jpg','assets/ropa/maillot-corto-trasera.jpg']}, hoverIdx:1},
+    {cat:'ciclismo', tile:2, name:{es:'Maillot largo',eu:'Maillot luzea'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/maillot-largo-delantera.jpg','assets/ropa/maillot-largo-trasera.jpg']}, hoverIdx:1},
+    {cat:'ciclismo', tile:0, name:{es:'Culotte corto',eu:'Culotte motza'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/culotte-delantera.jpg','assets/ropa/culotte-trasera.jpg']}, hoverIdx:1},
     {cat:'ciclismo', tile:1, name:{es:'Culotte largo',eu:'Culotte luzea'}},
     {cat:'ciclismo', tile:3, name:{es:'Calcetines de ciclismo',eu:'Txirrindularitza galtzerdiak'}},
     {cat:'ciclismo', tile:2, name:{es:'Chaleco de bicicleta',eu:'Bizikleta txalekoa'}},
-    {cat:'running', tile:0, name:{es:'Camiseta de correr',eu:'Korrikako kamiseta'}},
+    {cat:'running', tile:0, name:{es:'Camiseta de correr',eu:'Korrikako kamiseta'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/camiseta-running-delantera.jpg','assets/ropa/camiseta-running-trasera.jpg']}, hoverIdx:1},
     {cat:'running', tile:1, name:{es:'Pantalón corto de correr',eu:'Korrikako galtza motza'}},
     {cat:'running', tile:3, name:{es:'Mallas largas de correr',eu:'Korrikako malla luzea'}},
     {cat:'running', tile:2, name:{es:'Calcetines de correr',eu:'Korrikako galtzerdiak'}},
@@ -1642,7 +1649,19 @@
       colors:['negro','gris','azul'], photos:ropaPhotosByColor('capucha',['negro','gris','azul']), sizeGuide:'capucha'},
     {cat:'otros', tile:2, name:{es:'Polo',eu:'Poloa'}, unisex:true,
       colors:['blanco'], photos:{blanco:['assets/ropa/polo-blanco-plano.jpg','assets/ropa/polo-blanco-percha.jpg','assets/ropa/polo-blanco-chica.jpg','assets/ropa/polo-blanco-chica-detalle.jpg','assets/ropa/polo-blanco-chico.jpg','assets/ropa/polo-blanco-chico-detalle.jpg']}, sizeGuide:'polo'},
-    {cat:'otros', tile:3, name:{es:'Pantalón de chándal',eu:'Xandal galtza'}}
+    {cat:'otros', tile:3, name:{es:'Pantalón de chándal',eu:'Xandal galtza'}},
+    {cat:'ciclismo', tile:2, name:{es:'Chaqueta de bici (impermeable)',eu:'Bizikleta jaka (iragazgaitza)'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/chaqueta-neos-delantera.jpg','assets/ropa/chaqueta-neos-trasera.jpg','assets/ropa/chaqueta-neos-lateral.jpg']}, hoverIdx:1},
+    {cat:'otros', tile:1, name:{es:'Sudadera de invierno',eu:'Neguko sudadera'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/sudadera-delantera.jpg','assets/ropa/sudadera-trasera.jpg','assets/ropa/sudadera-lateral.jpg']}, hoverIdx:1},
+    {cat:'otros', tile:1, name:{es:'Sudadera de invierno · Escuela',eu:'Neguko sudadera · Eskola'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/sudadera-escuela-delantera.jpg','assets/ropa/sudadera-escuela-trasera.jpg','assets/ropa/sudadera-escuela-lateral.jpg']}, hoverIdx:1},
+    {cat:'otros', tile:0, name:{es:'Tritraje manga corta',eu:'Mahuka motzeko tritrajea'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/tritraje-manga-corta-delantera.jpg','assets/ropa/tritraje-manga-corta-trasera.jpg','assets/ropa/tritraje-manga-corta-lateral.jpg']}, hoverIdx:1},
+    {cat:'otros', tile:2, name:{es:'Pantalón corto de deporte',eu:'Kiroleko galtza motza'}, unisex:true,
+      colors:['azul'], photos:{azul:['assets/ropa/pantalon-corto-delantera.jpg']}},
+    {cat:'otros', tile:3, name:{es:'Camiseta de la escuela',eu:'Eskolako kamiseta'}, unisex:true,
+      colors:['blanco'], photos:{blanco:['assets/ropa/camiseta-escuela-delantera.jpg','assets/ropa/camiseta-escuela-trasera.jpg']}, hoverIdx:1}
   ];
 
   var GALLERY_CATS = ['equipo','club'];
@@ -1949,8 +1968,11 @@
           ? '<span class="ropa-price" style="background:var(--blue-deep);color:#fff">'+(currentLang==='eu'?'Nahitaezkoa':'Obligatorio')+'</span>'
           : '<span class="ropa-price">'+(currentLang==='eu'?'Prezioa zehazteke':'Precio a confirmar')+'</span>';
         var hasPhotos = !!it.photos;
+        var coverPhotos = hasPhotos ? it.photos[it.colors[0]] : null;
         var tile = hasPhotos
-          ? '<div class="tile" style="background:#f0eff7"><img src="'+it.photos[it.colors[0]][0]+'" alt="'+it.name[currentLang]+'" loading="lazy"></div>'
+          ? '<div class="tile" style="background:#f0eff7"><img src="'+coverPhotos[0]+'" alt="'+it.name[currentLang]+'" loading="lazy">'+
+            (typeof it.hoverIdx === 'number' && coverPhotos[it.hoverIdx] ? '<img class="tile-img-hover" src="'+coverPhotos[it.hoverIdx]+'" alt="" loading="lazy">' : '')+
+            '</div>'
           : '<div class="tile" style="background:'+TILE_BG[it.tile]+'">'+tileSvg(it.tile)+'</div>';
         var body = '<div class="ropa-card-body">'+
             '<b>'+it.name[currentLang]+'</b>'+
