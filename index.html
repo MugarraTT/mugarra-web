@@ -391,6 +391,21 @@
     letter-spacing:.02em;
   }
 
+  /* sponsors marquee (home) */
+  .sponsor-marquee{
+    margin-top:28px;overflow:hidden;position:relative;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+  }
+  .sponsor-marquee-track{display:flex;align-items:center;gap:48px;width:max-content;animation:sponsorMarqueeScroll 32s linear infinite;}
+  .sponsor-marquee:hover .sponsor-marquee-track{animation-play-state:paused;}
+  .sponsor-marquee-item{display:flex;align-items:center;justify-content:center;height:48px;flex-shrink:0;}
+  .sponsor-marquee-item img{max-height:100%;max-width:150px;width:auto;object-fit:contain;display:block;}
+  .sponsor-marquee-item .sponsor-chip{height:100%;display:flex;align-items:center;}
+  @keyframes sponsorMarqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .sponsor-marquee-more{display:inline-block;margin-top:14px;font-family:var(--font-mono);font-size:.78rem;color:var(--blue-deep);text-decoration:none;}
+  @media (prefers-reduced-motion:reduce){.sponsor-marquee-track{animation:none;}}
+
   /* two-col */
   .split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;}
   @media (max-width:860px){.split{grid-template-columns:1fr;}}
@@ -605,7 +620,7 @@
   .ropa-card .tile{width:100%;aspect-ratio:1/1;border-radius:0;border:0;padding:0;}
   .ropa-card-body{padding:12px 14px 14px;}
   .ropa-card-body b{display:block;font-family:var(--font-display);text-transform:uppercase;font-size:.85rem;letter-spacing:.01em;line-height:1.25;margin-bottom:6px;}
-  .ropa-price{display:inline-block;font-family:var(--font-mono);font-size:.72rem;color:var(--blue-deep);background:#f0eff7;padding:3px 9px;border-radius:20px;}
+  .ropa-price{display:inline-block;font-family:var(--font-mono);font-size:.72rem;color:var(--blue-deep);background:#f0eff7;padding:3px 9px;border-radius:20px;white-space:nowrap;}
 
   /* gallery */
   .insta-cta{
@@ -642,7 +657,7 @@
   /* ropa product card + modal */
   button.ropa-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;}
   .ropa-card.has-photos:hover{border-color:var(--blue-deep);}
-  .ropa-card .tile img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ropa-card .tile img{width:100%;height:100%;object-fit:cover;display:block;background:#f0eff7;}
   .ropa-card .tile-img-hover{opacity:0;transition:opacity .3s ease;}
   .ropa-card.has-photos:hover .tile-img-hover, .ropa-card.has-photos:focus-visible .tile-img-hover{opacity:1;}
   .ropa-card-photo-hint{
@@ -835,11 +850,7 @@
   </div>
 
   <div class="stats-bar">
-    <div class="wrap stats-grid">
-      <div class="stat"><b>70</b><span data-lang="es">Federados y federadas</span><span data-lang="eu" hidden>Federatuak</span></div>
-      <div class="stat"><b>22</b><span data-lang="es">Temporadas</span><span data-lang="eu" hidden>Denboraldi</span></div>
-      <div class="stat"><b>65</b><span data-lang="es">Niños y niñas en la escuela</span><span data-lang="eu" hidden>Neska-mutil eskolan</span></div>
-    </div>
+    <div class="wrap stats-grid" id="homeStatsGrid"></div>
   </div>
 
   <div class="section">
@@ -873,14 +884,10 @@
       <p style="margin-top:26px;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft)">
         <span data-lang="es">Con la ayuda de:</span><span data-lang="eu" hidden>Hauen laguntzarekin:</span>
       </p>
-      <div class="sponsor-strip">
-        <div class="sponsor-chip">Construcciones Lasuen</div>
-        <div class="sponsor-chip">Ayuntamiento de Durango</div>
-        <div class="sponsor-chip">Zarate Elexpe</div>
-        <div class="sponsor-chip">Gozatu Gozotegia</div>
-        <div class="sponsor-chip">Café Dromedario</div>
-        <a href="#patrocinadores" data-nav data-target="patrocinadores" class="sponsor-chip" style="color:var(--blue-deep);text-decoration:none">+ <span data-lang="es">ver todos</span><span data-lang="eu" hidden>guztiak ikusi</span></a>
+      <div class="sponsor-marquee">
+        <div class="sponsor-marquee-track" id="sponsorMarqueeTrack"></div>
       </div>
+      <a href="#patrocinadores" data-nav data-target="patrocinadores" class="sponsor-marquee-more">+ <span data-lang="es">ver todos los patrocinadores</span><span data-lang="eu" hidden>babesle guztiak ikusi</span></a>
     </div>
   </div>
 </section>
@@ -1398,9 +1405,10 @@
   </div>
   <div class="wrap foot-bottom">
     <span>© <span id="year"></span> Mugarra Triatloi Taldea</span>
-    <div style="display:flex;gap:16px;">
+    <div style="display:flex;gap:16px;align-items:center;">
       <a href="#aviso-legal" data-nav data-target="aviso-legal"><span data-lang="es">Aviso legal</span><span data-lang="eu" hidden>Lege oharra</span></a>
       <a href="#privacidad" data-nav data-target="privacidad"><span data-lang="es">Privacidad</span><span data-lang="eu" hidden>Pribatutasuna</span></a>
+      <a href="admin/" style="opacity:.55;font-size:.78rem;" title="Acceso para la directiva del club"><span data-lang="es">Acceso club</span><span data-lang="eu" hidden>Taldeko sarbidea</span></a>
     </div>
   </div>
 </footer>
@@ -1434,70 +1442,40 @@
   "use strict";
 
   /* ---------------- data ---------------- */
-  var POOL = {es:'Piscina municipal de Durango (Landako II)',eu:'Durangoko udal igerilekua (Landako II)'};
-  var CLUB_LOCAL = {es:'Local del club',eu:'Taldearen lokala'};
-  var ATLETISMO_PISTA = {es:'Pista de atletismo de Durango (Landako)',eu:'Durangoko atletismo pista (Landako)'};
-  var LANDAKO_GUNEA = {es:'Landako Gunea, Durango',eu:'Landako Gunea, Durango'};
   var ALL_LEVELS = {es:'Todos los niveles',eu:'Maila guztiak'};
-  var INTER_AVZ = {es:'Intermedio / avanzado',eu:'Tartekoa / aurreratua'};
   var ESCUELA = {es:'Escuela',eu:'Eskola'};
   var ADULTOS = {es:'Adultos',eu:'Helduak'};
-  var COACHES = 'Paul Bereziartua · Larraitz Caballero';
 
-  var SCHEDULE = [
-    {day:{es:'Lunes',eu:'Astelehena'}, time:'19:30–20:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, level:ALL_LEVELS, group:ADULTOS, coach:COACHES},
-    {day:{es:'Martes',eu:'Asteartea'}, time:'19:00', disc:{es:'Carrera a pie · quedada',eu:'Lasterketa · elkargunea'}, discKey:'carrera', place:CLUB_LOCAL, level:ALL_LEVELS, group:ADULTOS, coach:COACHES},
-    {day:{es:'Jueves',eu:'Osteguna'}, time:'19:30–20:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, level:ALL_LEVELS, group:ADULTOS, coach:COACHES},
-    {day:{es:'Sábado o domingo',eu:'Larunbata edo igandea'}, time:{es:'Por confirmar — se decide el viernes',eu:'Zehazteke — barikuan erabakitzen da'}, disc:{es:'Salida de grupo / club (bici o carrera)',eu:'Taldeko irteera (bizikletaz edo korrika)'}, discKey:'ciclismo', place:CLUB_LOCAL, level:INTER_AVZ, group:ADULTOS, coach:''}
-  ];
+  // SCHEDULE, ESCUELA_AGE_GROUPS y SCHOOL_SCHEDULE se rellenan desde data/schedule.json
+  // (ver loadSiteData / adaptSchedule más abajo) para que se puedan editar desde el
+  // portal del club sin tocar este archivo.
+  var SCHEDULE = [];
+  var ESCUELA_AGE_GROUPS = [];
+  var SCHOOL_SCHEDULE = {};
 
-  var ESCUELA_AGE_GROUPS = [
-    {value:'benjamin', es:'Benjamín', eu:'Benjamin', abbr:'BEN', years:{es:'2018–2019',eu:'2018–2019'}},
-    {value:'alevin', es:'Alevín', eu:'Alebin', abbr:'ALE', years:{es:'2016–2017',eu:'2016–2017'}},
-    {value:'infantil', es:'Infantil', eu:'Infantil', abbr:'INF', years:{es:'2014–2015',eu:'2014–2015'}},
-    {value:'cadete', es:'Cadete', eu:'Kadete', abbr:'CAD', years:{es:'2012–2013',eu:'2012–2013'}},
-    {value:'juvenil', es:'Juvenil', eu:'Gazte', abbr:'JUV', years:{es:'2010–2011',eu:'2010–2011'}},
-    {value:'junior', es:'Junior / Sub23', eu:'Junior / Sub23', abbr:'JR', years:{es:'2009 o antes',eu:'2009 edo lehenago'}}
-  ];
-
-  var SCHOOL_SCHEDULE = {
-    benjamin: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'17:00–17:45', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'17:00–18:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:ATLETISMO_PISTA, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'17:00–18:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:LANDAKO_GUNEA, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'17:00–17:45', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ],
-    alevin: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'17:00–17:45', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'17:00–18:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:ATLETISMO_PISTA, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'17:00–18:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:LANDAKO_GUNEA, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'17:00–17:45', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ],
-    infantil: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'17:45–18:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'18:00–19:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:ATLETISMO_PISTA, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'18:00–19:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:LANDAKO_GUNEA, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'17:45–18:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ],
-    cadete: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'17:45–18:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'18:00–19:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:POOL, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'18:00–19:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:CLUB_LOCAL, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'17:45–18:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ],
-    juvenil: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'18:30–19:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'19:00–20:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:POOL, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'19:00–20:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:CLUB_LOCAL, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'18:30–19:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ],
-    junior: [
-      {day:{es:'Lunes',eu:'Astelehena'}, time:'18:30–19:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES},
-      {day:{es:'Martes',eu:'Asteartea'}, time:'19:00–20:00', disc:{es:'Carrera a pie',eu:'Lasterketa'}, discKey:'carrera', place:POOL, coach:COACHES},
-      {day:{es:'Miércoles',eu:'Asteazkena'}, time:'19:00–20:00 aprox.', disc:{es:'Ciclismo',eu:'Txirrindularitza'}, discKey:'ciclismo', place:CLUB_LOCAL, coach:COACHES},
-      {day:{es:'Jueves',eu:'Osteguna'}, time:'18:30–19:30', disc:{es:'Natación',eu:'Igeriketa'}, discKey:'natacion', place:POOL, coach:COACHES}
-    ]
-  };
+  function adaptScheduleRow(r, extra){
+    var out = {
+      day:{es:r.day_es, eu:r.day_eu},
+      time: r.time_eu ? {es:r.time, eu:r.time_eu} : r.time,
+      disc:{es:r.disc_es, eu:r.disc_eu},
+      discKey:r.disc_key,
+      place:{es:r.place_es, eu:r.place_eu},
+      coach:r.coach || ''
+    };
+    if(r.level_es){ out.level = {es:r.level_es, eu:r.level_eu}; }
+    if(extra) for(var k in extra) out[k] = extra[k];
+    return out;
+  }
+  function adaptSchedule(data){
+    SCHEDULE = (data.adultos||[]).map(function(r){ return adaptScheduleRow(r, {level: r.level_es ? {es:r.level_es,eu:r.level_eu} : ALL_LEVELS, group: ADULTOS}); });
+    ESCUELA_AGE_GROUPS = (data.age_groups||[]).map(function(g){
+      return {value:g.value, es:g.label_es, eu:g.label_eu, abbr:g.abbr, years:{es:g.years_es, eu:g.years_eu}};
+    });
+    SCHOOL_SCHEDULE = {};
+    (data.age_groups||[]).forEach(function(g){
+      SCHOOL_SCHEDULE[g.value] = (g.rows||[]).map(function(r){ return adaptScheduleRow(r); });
+    });
+  }
 
   var DISC_FILTERS = [
     {value:'todas', es:'Todas', eu:'Denak'},
@@ -1561,22 +1539,18 @@
     }
   ];
 
-  var SPONSORS = {
-    principal: [
-      {name:'Construcciones Lasuen', logo:'assets/sponsors/lasuen.png', desc:{es:'Empresa de construcción',eu:'Eraikuntza enpresa'}},
-      {name:'Ayuntamiento de Durango', logo:'assets/sponsors/durango.png', desc:{es:'Udaletxea',eu:'Durangoko Udala'}}
-    ],
-    patrocinador: [
-      {name:'Zarate Elexpe', logo:'assets/sponsors/zarate-elexpe.png', desc:{es:'Construcción de viviendas en Durango',eu:'Etxebizitza eraikuntza Durangon'}},
-      {name:'Gozatu Gozotegia', logo:'assets/sponsors/gozatu.png', desc:{es:'Pastelería en Durango',eu:'Gozotegia Durangon'}},
-      {name:'Café Dromedario', logo:'assets/sponsors/cafe-dromedario.png', desc:{es:'Tueste de café desde 1871',eu:'Kafe errotegia 1871tik'}}
-    ],
-    colab: [
-      {name:'Crown Sport Nutrition', logo:'assets/sponsors/crown-sport-nutrition.png', desc:{es:'Nutrición deportiva',eu:'Kirol nutrizioa'}},
-      {name:'Motion Lab', logo:'assets/sponsors/motion-lab.png', desc:{es:'Centro de entrenamiento',eu:'Entrenamendu zentroa'}},
-      {name:'Smurfit Westrock', logo:'assets/sponsors/smurfit-westrock.png', desc:{es:'Fábrica de papel en Iurreta',eu:'Paper fabrika Iurretan'}}
-    ]
-  };
+  // SPONSORS se rellena desde data/sponsors.json (ver loadSiteData más abajo).
+  var SPONSORS = {principal:[], patrocinador:[], colab:[]};
+  function adaptSponsorList(list){
+    return (list||[]).map(function(s){ return {name:s.name, logo:s.logo, desc:{es:s.desc_es, eu:s.desc_eu}}; });
+  }
+  function adaptSponsors(data){
+    SPONSORS = {
+      principal: adaptSponsorList(data.principal),
+      patrocinador: adaptSponsorList(data.patrocinador),
+      colab: adaptSponsorList(data.colab)
+    };
+  }
 
   var ROPA_CATS = ['natacion','ciclismo','running','otros'];
   var ROPA_CAT_LABEL = {
@@ -1608,87 +1582,59 @@
       note:{es:'Polo unisex. Medidas tomadas en plano, en centímetros.',eu:'Polo unisexa. Neurriak launtzan hartuta, zentimetrotan.'}
     }
   };
-  function ropaPhotoSet(product, color){
-    var views = ['frente','espalda'];
-    if(product === 'capucha'){
-      var roles = ['plano','chico','chica'];
-      var out = [];
-      views.forEach(function(v){ roles.forEach(function(r){ out.push('assets/ropa/capucha-'+color+'-'+v+'-'+r+'.jpg'); }); });
-      return out;
-    }
-    return views.map(function(v){ return 'assets/ropa/cremallera-'+color+'-'+v+'.webp'; });
-  }
-  function ropaPhotosByColor(product, colors){
-    var out = {};
-    colors.forEach(function(c){ out[c] = ropaPhotoSet(product, c); });
+  // ROPA se rellena desde data/ropa.json (ver loadSiteData / adaptRopa más abajo),
+  // para poder añadir, quitar o editar prendas desde el portal del club.
+  var ROPA = [];
+  function adaptRopaItem(r){
+    var variants = r.variants || [];
+    var colors = variants.map(function(v){ return v.color_key; });
+    var photos = {};
+    variants.forEach(function(v){
+      photos[v.color_key] = v.photos;
+      if(!ROPA_COLORS[v.color_key]){
+        ROPA_COLORS[v.color_key] = {es:v.color_label_es, eu:v.color_label_eu, hex:v.color_hex};
+      }
+    });
+    var out = {
+      cat: r.cat,
+      tile: typeof r.tile_fallback === 'number' ? r.tile_fallback : 0,
+      name: {es:r.name_es, eu:r.name_eu}
+    };
+    if(r.unisex) out.unisex = true;
+    if(r.required) out.required = true;
+    if(colors.length){ out.colors = colors; out.photos = photos; }
+    if(typeof r.hover_index === 'number' && r.hover_index >= 0) out.hoverIdx = r.hover_index;
+    if(r.size_guide){ out.sizeGuide = r.size_guide; }
     return out;
   }
-  var ROPA = [
-    {cat:'otros', tile:3, required:true, name:{es:'Tritraje de la temporada',eu:'Denboraldiko tritrajea'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/tritraje-tirantes-delantera.png','assets/ropa/tritraje-tirantes-trasera.png','assets/ropa/tritraje-tirantes-lateral.png']}, hoverIdx:1},
-    {cat:'natacion', tile:2, name:{es:'Bañador corto',eu:'Bainujantzi motza'}},
-    {cat:'natacion', tile:0, name:{es:'Bañador largo',eu:'Bainujantzi luzea'}},
-    {cat:'natacion', tile:1, name:{es:'Gorro de natación',eu:'Igeriketa txanoa'}},
-    {cat:'ciclismo', tile:3, name:{es:'Maillot corto',eu:'Maillot motza'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/maillot-corto-delantera.png','assets/ropa/maillot-corto-trasera.png']}, hoverIdx:1},
-    {cat:'ciclismo', tile:2, name:{es:'Maillot largo',eu:'Maillot luzea'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/maillot-largo-delantera.png','assets/ropa/maillot-largo-trasera.png']}, hoverIdx:1},
-    {cat:'ciclismo', tile:0, name:{es:'Culotte corto',eu:'Culotte motza'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/culotte-delantera.png','assets/ropa/culotte-trasera.png']}, hoverIdx:1},
-    {cat:'ciclismo', tile:1, name:{es:'Culotte largo',eu:'Culotte luzea'}},
-    {cat:'ciclismo', tile:3, name:{es:'Calcetines de ciclismo',eu:'Txirrindularitza galtzerdiak'}},
-    {cat:'ciclismo', tile:2, name:{es:'Chaleco de bicicleta',eu:'Bizikleta txalekoa'}},
-    {cat:'running', tile:0, name:{es:'Camiseta de correr',eu:'Korrikako kamiseta'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/camiseta-running-delantera.png','assets/ropa/camiseta-running-trasera.png']}, hoverIdx:1},
-    {cat:'running', tile:1, name:{es:'Pantalón corto de correr',eu:'Korrikako galtza motza'}},
-    {cat:'running', tile:3, name:{es:'Mallas largas de correr',eu:'Korrikako malla luzea'}},
-    {cat:'running', tile:2, name:{es:'Calcetines de correr',eu:'Korrikako galtzerdiak'}},
-    {cat:'otros', tile:1, name:{es:'Sudadera con cremallera',eu:'Kremailerazko poloa'},
-      colors:['negro','gris','azul'], photos:ropaPhotosByColor('cremallera',['negro','gris','azul']), sizeGuide:'cremallera'},
-    {cat:'otros', tile:0, name:{es:'Sudadera con capucha',eu:'Kapuxadun poloa'},
-      colors:['negro','gris','azul'], photos:ropaPhotosByColor('capucha',['negro','gris','azul']), sizeGuide:'capucha'},
-    {cat:'otros', tile:2, name:{es:'Polo',eu:'Poloa'}, unisex:true,
-      colors:['blanco'], photos:{blanco:['assets/ropa/polo-blanco-plano.jpg','assets/ropa/polo-blanco-percha.jpg','assets/ropa/polo-blanco-chica.jpg','assets/ropa/polo-blanco-chica-detalle.jpg','assets/ropa/polo-blanco-chico.jpg','assets/ropa/polo-blanco-chico-detalle.jpg']}, sizeGuide:'polo'},
-    {cat:'otros', tile:3, name:{es:'Pantalón de chándal',eu:'Xandal galtza'}},
-    {cat:'ciclismo', tile:2, name:{es:'Chaqueta de bici (impermeable)',eu:'Bizikleta jaka (iragazgaitza)'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/chaqueta-neos-delantera.png','assets/ropa/chaqueta-neos-trasera.png','assets/ropa/chaqueta-neos-lateral.png']}, hoverIdx:1},
-    {cat:'otros', tile:1, name:{es:'Sudadera de invierno',eu:'Neguko sudadera'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/sudadera-delantera.png','assets/ropa/sudadera-trasera.png','assets/ropa/sudadera-lateral.png']}, hoverIdx:1},
-    {cat:'otros', tile:1, name:{es:'Sudadera de invierno · Escuela',eu:'Neguko sudadera · Eskola'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/sudadera-escuela-delantera.png','assets/ropa/sudadera-escuela-trasera.png','assets/ropa/sudadera-escuela-lateral.png']}, hoverIdx:1},
-    {cat:'otros', tile:0, name:{es:'Tritraje manga corta',eu:'Mahuka motzeko tritrajea'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/tritraje-manga-corta-delantera.png','assets/ropa/tritraje-manga-corta-trasera.png','assets/ropa/tritraje-manga-corta-lateral.png']}, hoverIdx:1},
-    {cat:'otros', tile:2, name:{es:'Pantalón corto de deporte',eu:'Kiroleko galtza motza'}, unisex:true,
-      colors:['azul'], photos:{azul:['assets/ropa/pantalon-corto-delantera.png']}},
-    {cat:'otros', tile:3, name:{es:'Camiseta de la escuela',eu:'Eskolako kamiseta'}, unisex:true,
-      colors:['blanco'], photos:{blanco:['assets/ropa/camiseta-escuela-delantera.png','assets/ropa/camiseta-escuela-trasera.png']}, hoverIdx:1}
-  ];
+  function adaptRopa(data){
+    ROPA = (data.items||[]).map(adaptRopaItem);
+  }
 
+  // GALLERY se rellena desde data/gallery.json (ver loadSiteData / adaptGallery más abajo).
   var GALLERY_CATS = ['equipo','club'];
   var GALLERY_CAT_LABEL = {
     equipo:{es:'Entrenos y carreras',eu:'Entrenamenduak eta lasterketak'},
     club:{es:'Local y club',eu:'Lokala eta taldea'}
   };
-  var GALLERY = [
-    {season:{es:'Fotos del equipo',eu:'Taldearen argazkiak'}, items:[
-      {img:'assets/gallery/gallery-euskadi-podio.jpg', cat:'equipo', grupal:false, cap:{es:'Con la selección de Euskadi, en el Nacional de Tudela',eu:'Euskadiko selekzioarekin, Tuterako Nazio Txapelketan'}},
-      {img:'assets/gallery/gallery-halfgasteiz-equipo.jpg', cat:'equipo', grupal:true, cap:{es:'En el Half Gasteiz',eu:'Half Gasteizen'}},
-      {img:'assets/gallery/gallery-cima-niebla.jpg', cat:'equipo', grupal:true, cap:{es:'Rodaje navideño en el Belatxikieta',eu:'Eguberrietako lasterketa Belatxikietan'}},
-      {img:'assets/gallery/gallery-media-maraton.jpg', cat:'equipo', grupal:true, cap:{es:'Línea de salida, Media Maratón de Vitoria-Gasteiz',eu:'Irteera lerroan, Gasteizko Maratoi Erdian'}},
-      {img:'assets/gallery/gallery-entreno-parque.jpg', cat:'equipo', grupal:true, cap:{es:'Series de los martes',eu:'Asteartetako serieak'}},
-      {img:'assets/gallery/gallery-natacion-lago.jpg', cat:'equipo', grupal:false, cap:{es:'Triatlón por equipos, en Saint-Pée-sur-Nivelle',eu:'Taldeka triatloia, Saint-Pée-sur-Nivellen'}},
-      {img:'assets/gallery/gallery-podio-nivelle.jpg', cat:'equipo', grupal:false, cap:{es:'Podio en el Triatlón de la Nivelle',eu:'Podiuma Nivelleko Triatloian'}},
-      {img:'assets/gallery/gallery-btt-bosque.jpg', cat:'equipo', grupal:false, cap:{es:'Bronce en el Mundial de Triatlón Cross',eu:'Brontzea Triatloi Cross Munduko Txapelketan'}},
-      {img:'assets/gallery/gallery-concentracion.jpg', cat:'equipo', grupal:true, cap:{es:'Training camp de Semana Santa en Cambrils',eu:'Aste Santuko training campa Cambrilsen'}},
-      {img:'assets/gallery/gallery-natacion-piscina.jpg', cat:'equipo', grupal:true, cap:{es:'Series de natación en Cambrils',eu:'Igeriketa serieak Cambrilsen'}},
-      {img:'assets/gallery/gallery-bici-priorat.jpg', cat:'equipo', grupal:false, cap:{es:'Rodada larga por El Priorat',eu:'Bizikleta irteera luzea El Priorat-en'}}
-    ]},
-    {season:{es:'Ejemplos: local y club',eu:'Adibideak: lokala eta taldea'}, items:[
-      {tile:2, cat:'club', cap:{es:'Banderas del club en el frontón (ilustración de ejemplo)',eu:'Taldearen banderak frontoian (adibidezko irudia)'}},
-      {tile:1, cat:'club', cap:{es:'Rincón del local del club (ilustración de ejemplo)',eu:'Taldearen lokaleko txokoa (adibidezko irudia)'}},
-      {tile:0, cat:'club', cap:{es:'Material y bicis guardadas en el local (ilustración de ejemplo)',eu:'Materiala eta bizikletak lokalean gordeta (adibidezko irudia)'}}
-    ]}
-  ];
+  var GALLERY = [];
+  function adaptGallery(data){
+    if(data.cats) GALLERY_CATS = data.cats;
+    if(data.cat_labels){
+      GALLERY_CAT_LABEL = {};
+      for(var k in data.cat_labels) GALLERY_CAT_LABEL[k] = {es:data.cat_labels[k].es, eu:data.cat_labels[k].eu};
+    }
+    GALLERY = (data.seasons||[]).map(function(season){
+      return {
+        season:{es:season.season_es, eu:season.season_eu},
+        items:(season.items||[]).map(function(it){
+          var out = {cat:it.cat, grupal:!!it.grupal, cap:{es:it.cap_es, eu:it.cap_eu}};
+          if(it.img) out.img = it.img; else out.tile = it.tile;
+          return out;
+        })
+      };
+    });
+  }
 
   var TILE_BG = ['var(--blue-deep)','var(--blue-ink)','var(--neoprene)','var(--blue-soft)'];
 
@@ -1728,7 +1674,7 @@
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === currentLang ? 'true':'false');
     });
     document.documentElement.lang = currentLang;
-    renderSchedule(); renderEvents(); renderSponsors(); renderGallery(); renderRopa(); renderJoinForm();
+    renderHomeStats(); renderSchedule(); renderEvents(); renderSponsors(); renderSponsorMarquee(); renderGallery(); renderRopa(); renderJoinForm();
     if(typeof ropaModalItem !== 'undefined' && ropaModalItem && document.getElementById('ropaModal') && !document.getElementById('ropaModal').hidden) renderRopaModal();
     updateMeta(currentPage);
   }
@@ -1925,6 +1871,19 @@
     planList.innerHTML = CLUB_PLANS.map(planCard).join('');
   }
 
+  /* ---------------- home stats ---------------- */
+  var HOME_STATS = [];
+  function adaptHomeStats(data){
+    HOME_STATS = (data.stats||[]).map(function(s){ return {value:s.value, label:{es:s.label_es, eu:s.label_eu}}; });
+  }
+  function renderHomeStats(){
+    var grid = document.getElementById('homeStatsGrid');
+    if(!grid) return;
+    grid.innerHTML = HOME_STATS.map(function(s){
+      return '<div class="stat"><b>'+s.value+'</b><span>'+s.label[currentLang]+'</span></div>';
+    }).join('');
+  }
+
   /* ---------------- sponsors ---------------- */
   function sponsorCard(s){
     var logoInner = s.logo ? '<img src="'+s.logo+'" alt="'+s.name+'">' : '<span class="sponsor-logo-text">'+s.name+'</span>';
@@ -1940,6 +1899,22 @@
     principal.innerHTML = SPONSORS.principal.map(sponsorCard).join('');
     document.getElementById('sponsorPatrocinador').innerHTML = SPONSORS.patrocinador.map(sponsorCard).join('');
     document.getElementById('sponsorColab').innerHTML = SPONSORS.colab.map(sponsorCard).join('');
+  }
+
+  function renderSponsorMarquee(){
+    var track = document.getElementById('sponsorMarqueeTrack');
+    if(!track) return;
+    // Orden: primero los patrocinadores principales (Lasuen, Durango), luego el resto
+    // tal cual están en SPONSORS -- para añadir/quitar uno, basta con editar el array SPONSORS.
+    var all = [].concat(SPONSORS.principal, SPONSORS.patrocinador, SPONSORS.colab);
+    if(!all.length) return;
+    var items = all.map(function(s){
+      return '<div class="sponsor-marquee-item">' +
+        (s.logo ? '<img src="'+s.logo+'" alt="'+s.name+'" loading="lazy">' : '<div class="sponsor-chip">'+s.name+'</div>') +
+      '</div>';
+    }).join('');
+    // se duplica la tira para que el bucle de la animación sea continuo (sin salto)
+    track.innerHTML = items + items;
   }
 
   /* ---------------- ropa ---------------- */
@@ -2372,7 +2347,30 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   var initialPage = location.hash ? location.hash.replace('#','') : 'inicio';
   goTo(initialPage, {silent:true, noScroll:true});
-  applyLang();
+
+  // Contenido editable desde el portal del club (carpeta /data). Si algún archivo
+  // falla (por ejemplo, recién editado con un error), la web sigue funcionando con
+  // lo que se haya podido cargar en vez de quedarse en blanco.
+  function loadJSON(path){
+    return fetch(path, {cache:'no-cache'}).then(function(r){
+      if(!r.ok) throw new Error('No se pudo cargar '+path);
+      return r.json();
+    }).catch(function(err){ console.error(err); return null; });
+  }
+  Promise.all([
+    loadJSON('data/home-stats.json'),
+    loadJSON('data/schedule.json'),
+    loadJSON('data/sponsors.json'),
+    loadJSON('data/gallery.json'),
+    loadJSON('data/ropa.json')
+  ]).then(function(results){
+    if(results[0]) adaptHomeStats(results[0]);
+    if(results[1]) adaptSchedule(results[1]);
+    if(results[2]) adaptSponsors(results[2]);
+    if(results[3]) adaptGallery(results[3]);
+    if(results[4]) adaptRopa(results[4]);
+    applyLang();
+  });
 
 })();
 </script>
