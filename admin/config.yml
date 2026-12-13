@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: MugarraTT/mugarra-web
+  branch: main
+  base_url: https://sveltia-cms-auth.mugarratriatloitaldea.workers.dev
+
+media_folder: "/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: home_stats
+    label: "Estadísticas (inicio)"
+    files:
+      - name: home_stats
+        label: "Estadísticas de la portada"
+        file: data/home-stats.json
+        fields:
+          - name: stats
+            label: "Estadísticas"
+            widget: list
+            label_singular: "Estadística"
+            fields:
+              - { name: value, label: "Número", widget: string }
+              - { name: label_es, label: "Texto (castellano)", widget: string }
+              - { name: label_eu, label: "Texto (euskera)", widget: string }
+
+  - name: sponsors
+    label: "Patrocinadores"
+    files:
+      - name: sponsors
+        label: "Patrocinadores"
+        file: data/sponsors.json
+        fields:
+          - name: principal
+            label: "Principales"
+            widget: list
+            label_singular: "Patrocinador principal"
+            fields: &sponsor_fields
+              - { name: name, label: "Nombre", widget: string }
+              - name: logo
+                label: "Logo"
+                widget: image
+                media_folder: "/assets/sponsors"
+                public_folder: "/assets/sponsors"
+              - { name: url, label: "Enlace (web del patrocinador)", widget: string, required: false }
+              - { name: desc_es, label: "Descripción (castellano)", widget: string }
+              - { name: desc_eu, label: "Descripción (euskera)", widget: string }
+          - name: patrocinador
+            label: "Patrocinadores"
+            widget: list
+            label_singular: "Patrocinador"
+            fields: *sponsor_fields
+          - name: colab
+            label: "Colaboradores"
+            widget: list
+            label_singular: "Colaborador"
+            fields: *sponsor_fields
+
+  - name: schedule
+    label: "Horario"
+    files:
+      - name: schedule
+        label: "Horario de entrenamientos"
+        file: data/schedule.json
+        fields:
+          - name: adultos
+            label: "Horario adultos"
+            widget: list
+            label_singular: "Sesión"
+            fields:
+              - { name: day_es, label: "Día (castellano)", widget: string }
+              - { name: day_eu, label: "Día (euskera)", widget: string }
+              - { name: time, label: "Hora", widget: string }
+              - { name: time_eu, label: "Hora (texto euskera, si es distinto)", widget: string, required: false }
+              - { name: disc_es, label: "Disciplina (castellano)", widget: string }
+              - { name: disc_eu, label: "Disciplina (euskera)", widget: string }
+              - { name: disc_key, label: "Tipo (natacion / ciclismo / carrera...)", widget: string }
+              - { name: place_es, label: "Lugar (castellano)", widget: string }
+              - { name: place_eu, label: "Lugar (euskera)", widget: string }
+              - { name: coach, label: "Entrenador/a", widget: string, required: false }
+              - { name: level_es, label: "Nivel (castellano)", widget: string, required: false }
+              - { name: level_eu, label: "Nivel (euskera)", widget: string, required: false }
+          - name: age_groups
+            label: "Grupos de edad (escuela)"
+            widget: list
+            label_singular: "Grupo"
+            fields:
+              - { name: value, label: "Clave interna", widget: string }
+              - { name: label_es, label: "Nombre (castellano)", widget: string }
+              - { name: label_eu, label: "Nombre (euskera)", widget: string }
+              - { name: abbr, label: "Abreviatura", widget: string }
+              - { name: years_es, label: "Años (castellano)", widget: string }
+              - { name: years_eu, label: "Años (euskera)", widget: string }
+              - name: rows
+                label: "Horario del grupo"
+                widget: list
+                label_singular: "Sesión"
+                fields:
+                  - { name: day_es, label: "Día (castellano)", widget: string }
+                  - { name: day_eu, label: "Día (euskera)", widget: string }
+                  - { name: time, label: "Hora", widget: string }
+                  - { name: disc_es, label: "Disciplina (castellano)", widget: string }
+                  - { name: disc_eu, label: "Disciplina (euskera)", widget: string }
+                  - { name: disc_key, label: "Tipo (natacion / ciclismo / carrera...)", widget: string }
+                  - { name: place_es, label: "Lugar (castellano)", widget: string }
+                  - { name: place_eu, label: "Lugar (euskera)", widget: string }
+                  - { name: coach, label: "Entrenador/a", widget: string, required: false }
+
+  - name: gallery
+    label: "Galería"
+    files:
+      - name: gallery
+        label: "Galería de fotos"
+        file: data/gallery.json
+        fields:
+          - name: seasons
+            label: "Temporadas"
+            widget: list
+            label_singular: "Temporada"
+            fields:
+              - { name: season_es, label: "Nombre temporada (castellano)", widget: string }
+              - { name: season_eu, label: "Nombre temporada (euskera)", widget: string }
+              - name: items
+                label: "Fotos"
+                widget: list
+                label_singular: "Foto"
+                fields:
+                  - name: img
+                    label: "Foto"
+                    widget: image
+                    media_folder: "/assets/gallery"
+                    public_folder: "/assets/gallery"
+                  - { name: cat, label: "Categoría", widget: string }
+                  - { name: grupal, label: "¿Es foto de grupo?", widget: boolean, default: false }
+                  - { name: cap_es, label: "Pie de foto (castellano)", widget: string }
+                  - { name: cap_eu, label: "Pie de foto (euskera)", widget: string }
+
+  - name: ropa
+    label: "Ropa"
+    files:
+      - name: ropa
+        label: "Catálogo de ropa"
+        file: data/ropa.json
+        fields:
+          - name: items
+            label: "Prendas"
+            widget: list
+            label_singular: "Prenda"
+            fields:
+              - { name: cat, label: "Categoría (natacion / ciclismo / carrera / deporte / calle)", widget: string }
+              - { name: name_es, label: "Nombre (castellano)", widget: string }
+              - { name: name_eu, label: "Nombre (euskera)", widget: string }
+              - { name: unisex, label: "¿Unisex?", widget: boolean, default: true }
+              - { name: required, label: "¿Obligatoria?", widget: boolean, default: false }
+              - { name: required_label_es, label: "Etiqueta si es obligatoria (castellano)", widget: string, required: false }
+              - { name: required_label_eu, label: "Etiqueta si es obligatoria (euskera)", widget: string, required: false }
+              - { name: tile_fallback, label: "Icono (si no hay fotos todavía)", widget: string, required: false }
+              - { name: hover_index, label: "Qué foto mostrar al pasar el ratón (0, 1, 2...)", widget: number, required: false, value_type: int }
+              - { name: size_guide, label: "Guía de tallas (texto)", widget: text, required: false }
+              - name: variants
+                label: "Colores / variantes"
+                widget: list
+                label_singular: "Color"
+                fields:
+                  - { name: color_key, label: "Clave interna del color", widget: string }
+                  - { name: color_label_es, label: "Nombre del color (castellano)", widget: string }
+                  - { name: color_label_eu, label: "Nombre del color (euskera)", widget: string }
+                  - { name: color_hex, label: "Color (código hex, ej. #1a2b8f)", widget: string }
+                  - name: photos
+                    label: "Fotos de este color"
+                    widget: list
+                    label_singular: "Foto"
+                    field:
+                      name: photo
+                      label: "Foto"
+                      widget: image
+                      media_folder: "/assets/ropa"
+                      public_folder: "/assets/ropa"
